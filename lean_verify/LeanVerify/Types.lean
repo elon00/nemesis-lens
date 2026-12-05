@@ -1,12 +1,9 @@
+-- Grounded in nemesis-lens (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def nemesis_lensUnitCostWei : Nat := 100000
+def nemesis_lensMaxCap : Nat := 10000
+def nemesis_lensDecimals : Nat := 18
+inductive NemesisLensErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
